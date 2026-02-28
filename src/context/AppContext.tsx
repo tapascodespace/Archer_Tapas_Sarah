@@ -36,9 +36,9 @@ interface AppState {
   linkedinProfile: LinkedInProfile | null; // Expose LinkedIn profile
   setLinkedinProfile: (p: LinkedInProfile | null) => void; // Expose LinkedIn profile setter
   linkUrls: string;
-  setLinkUrls: (l: string) => void;
+  setLinkUrls: React.Dispatch<React.SetStateAction<string>>;
   linkContexts: { url: string; text: string; preview: string }[];
-  setLinkContexts: (l: { url: string; text: string; preview: string }[]) => void;
+  setLinkContexts: React.Dispatch<React.SetStateAction<{ url: string; text: string; preview: string }[]>>;
   notes: string;
   setNotes: (n: string) => void;
   cvText: string;
@@ -116,7 +116,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     goal,
     targetPerson,
     linkedinBio,
-    linkedinProfile,
+    linkedinProfile: linkedinProfile || undefined,
     linkContexts,
     notes,
     cvText,

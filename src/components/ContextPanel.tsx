@@ -128,7 +128,7 @@ export default function ContextPanel() {
 
       setLinkedinProfile(profile);
 
-      setLinkUrls(prev => {
+      setLinkUrls((prev: string) => {
         if (!prev.includes(profile.url)) {
           return `${profile.url}${prev ? `\n${prev}` : ''}`;
         }
