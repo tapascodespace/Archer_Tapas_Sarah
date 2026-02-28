@@ -16,7 +16,7 @@ export default function ResultsPanel() {
   const barsAnimated = useRef(false);
 
   useEffect(() => {
-    if (currentStep === 4 && analysis && !barsAnimated.current) {
+    if (currentStep === 3 && analysis && !barsAnimated.current) {
       barsAnimated.current = true;
       // Animate score bars after a short delay
       setTimeout(() => {
@@ -37,12 +37,12 @@ export default function ResultsPanel() {
       }, 200);
     }
 
-    if (currentStep !== 4) {
+    if (currentStep !== 3) {
       barsAnimated.current = false;
     }
   }, [currentStep, analysis]);
 
-  if (currentStep !== 4) return null;
+  if (currentStep !== 3) return null;
 
   if (isAnalysing) {
     return (

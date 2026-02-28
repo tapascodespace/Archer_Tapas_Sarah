@@ -21,7 +21,6 @@ export default function Home() {
         <StepTracker />
 
         <ScenarioPanel />
-        <ContextPanel />
         <RehearsalPanel />
         <ResultsPanel />
       </div>

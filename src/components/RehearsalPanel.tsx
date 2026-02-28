@@ -3,6 +3,8 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { useApp } from '@/context/AppContext';
 
+import ContextPanel from '@/components/ContextPanel';
+
 export default function RehearsalPanel() {
   const {
     currentStep,
@@ -33,6 +35,7 @@ export default function RehearsalPanel() {
   const [micStatus, setMicStatus] = useState<'idle' | 'recording' | 'processing' | 'ai-speaking'>('idle');
   const [textInput, setTextInput] = useState('');
   const [recordingTime, setRecordingTime] = useState(0);
+  const [showContext, setShowContext] = useState(false);
   const transcriptRef = useRef<HTMLDivElement>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
@@ -48,11 +51,11 @@ export default function RehearsalPanel() {
   }, [messages]);
 
   useEffect(() => {
-    if (currentStep === 3 && messages.length === 0 && !hasGreetedRef.current) {
+    if (currentStep === 2 && messages.length === 0 && !hasGreetedRef.current) {
       hasGreetedRef.current = true;
       sendToAI('[Session started. Generate your opening line in character. Keep it under 40 words.]');
     }
-    if (currentStep !== 3) {
+    if (currentStep !== 2) {
       hasGreetedRef.current = false;
     }
   }, [currentStep]);
@@ -268,12 +271,12 @@ export default function RehearsalPanel() {
     setIsRecording(false);
 
     if (messages.length < 2) {
-      goStep(4);
+      goStep(3);
       return;
     }
 
     setIsAnalysing(true);
-    goStep(4);
+    goStep(3);
 
     try {
       const config = getSessionConfig();
@@ -316,7 +319,7 @@ export default function RehearsalPanel() {
     }
   };
 
-  if (currentStep !== 3) return null;
+  if (currentStep !== 2) return null;
 
   const diffLabel = difficulty.charAt(0).toUpperCase() + difficulty.slice(1);
 
@@ -400,12 +403,27 @@ export default function RehearsalPanel() {
       </div>
 
       <div className="session-controls">
-        <button className="btn btn-ghost" onClick={() => goStep(2)}>
-          ← Edit Context
+        <button className="btn btn-ghost" onClick={() => goStep(1)}>
+          ← Scenario
         </button>
         <button className="btn btn-primary" onClick={handleEndSession}>
           End &amp; Analyse →
         </button>
+      </div>
+
+      <div style={{ marginTop: 20 }}>
+        <button
+          className="btn btn-ghost"
+          style={{ width: '100%', justifyContent: 'center' }}
+          onClick={() => setShowContext((v) => !v)}
+        >
+          {showContext ? 'Hide context' : 'Add / edit context (optional)'}
+        </button>
+        {showContext && (
+          <div style={{ marginTop: 12 }}>
+            <ContextPanel forceVisible inlineMode />
+          </div>
+        )}
       </div>
     </div>
   );

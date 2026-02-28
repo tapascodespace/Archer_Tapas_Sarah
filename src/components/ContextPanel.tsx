@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useApp } from '@/context/AppContext';
 
-export default function ContextPanel() {
+export default function ContextPanel({ forceVisible = false, inlineMode = false }: { forceVisible?: boolean; inlineMode?: boolean }) {
   const {
     currentStep,
     goal, setGoal,
@@ -26,7 +26,7 @@ export default function ContextPanel() {
   const [linkedinStatus, setLinkedinStatus] = useState('');
   const [isLinkedinLoading, setIsLinkedinLoading] = useState(false);
 
-  if (currentStep !== 2) return null;
+  if (!forceVisible && currentStep !== 2) return null;
 
   const handleStartRehearsal = async () => {
     // Create a session on the backend
@@ -296,14 +296,16 @@ export default function ContextPanel() {
         />
       </div>
 
-      <div className="btn-row">
-        <button className="btn btn-ghost" onClick={() => goStep(1)}>
-          ← Back
-        </button>
-        <button className="btn btn-primary" onClick={handleStartRehearsal}>
-          Start Rehearsal →
-        </button>
-      </div>
+      {!inlineMode && (
+        <div className="btn-row">
+          <button className="btn btn-ghost" onClick={() => goStep(1)}>
+            ← Back
+          </button>
+          <button className="btn btn-primary" onClick={handleStartRehearsal}>
+            Start Rehearsal →
+          </button>
+        </div>
+      )}
     </div>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useApp } from '@/context/AppContext';
 
-const stepLabels = ['Scenario', 'Context', 'Rehearsal', 'Results'];
+const stepLabels = ['Scenario', 'Rehearsal', 'Results'];
 
 export default function StepTracker() {
   const { currentStep, goStep } = useApp();

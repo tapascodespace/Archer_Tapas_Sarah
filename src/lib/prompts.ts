@@ -36,6 +36,7 @@ INSTRUCTIONS:
 - Start the conversation with a brief, in-character opening that sets the tone.
 - Match the difficulty level: ${diffConfig.systemModifier}
 - Do NOT give encouragement or tips unless the difficulty is "friendly".
+- Respond in complete sentences and avoid breaking a sentence mid-thought; keep responses cohesive, with no arbitrary line breaks.
 - Respond naturally as a human would in this real-world scenario.`;
 
   return prompt;
